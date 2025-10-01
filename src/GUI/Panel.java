@@ -43,7 +43,7 @@ public class Panel extends JPanel {
         add(text2());
         add(buttonWithCopy());
         buttonWithCopy.addActionListener(e -> {
-            StringSelection selection = new StringSelection(time);
+            StringSelection selection = new StringSelection(CourseONE.getCourseONE().getTime().toString());
             Toolkit.getDefaultToolkit().getSystemClipboard().setContents(selection, selection);
             JOptionPane.showMessageDialog(null, "Cope!");
         });
@@ -60,11 +60,21 @@ public class Panel extends JPanel {
                 }
                 CourseONE getCourseONE = CourseONE.getCourseONE();
                 LocalDate date = LocalDate.of(LocalDate.now().getYear(), month, day);
-                Calendar cal = Calendar.getInstance();
-                cal.set(cal.get(Calendar.YEAR), month, day, 11, 0);
-                System.out.println("星期"+cal.get(Calendar.DAY_OF_WEEK));
                 CourseONE.getCourseONE().setTime(getCourseONE.system(date.getDayOfWeek().getValue(),date,week));
-                JOptionPane.showMessageDialog(null,CourseONE.getCourseONE().getTime().toString(), "提示", JOptionPane.INFORMATION_MESSAGE);
+                StringSelection selection = new StringSelection(CourseONE.getCourseONE().getTime().toString());
+                Toolkit.getDefaultToolkit().getSystemClipboard().setContents(selection, selection);
+
+                // 使用自定义按钮的对话框
+                Object[] options = {"复制"};
+                JOptionPane.showOptionDialog(null,
+                        CourseONE.getCourseONE().getTime().toString(),
+                        "提示",
+                        JOptionPane.DEFAULT_OPTION,
+                        JOptionPane.INFORMATION_MESSAGE,
+                        null,
+                        options,
+                        options[0]);
+
             } catch (Exception e1) {
                 JOptionPane.showMessageDialog(null, "请输入正确的时间");
             }

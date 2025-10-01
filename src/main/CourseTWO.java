@@ -20,8 +20,8 @@ public class CourseTWO {
     }
 
     public CourseTWO() {
-        Calendar cal=Calendar.getInstance();
-        arr = courseONE.getDayOfCourse(cal.get(Calendar.DAY_OF_WEEK),LocalDate.now(), courseONE.getWeekOfDate());
+        LocalDate now = LocalDate.now();
+        arr = courseONE.getDayOfCourse(now.getDayOfWeek().getValue(),LocalDate.now(), courseONE.getWeekOfDate());
     }
 
     /**

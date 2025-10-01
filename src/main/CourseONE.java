@@ -12,7 +12,8 @@ import java.time.LocalDate;
 
 import java.time.temporal.ChronoUnit;
 import java.util.*;
-import java.util.stream.Stream;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 public class CourseONE{
@@ -31,16 +32,17 @@ public class CourseONE{
      */
     private boolean DO = true;
 
-    CourseJson courseJson;
+    private CourseJson courseJson;
     ArrayList<ArrayList<String>> course;
+    Logger logger = Logger.getLogger(CourseONE.class.getName());
     private CourseONE() {
         try {
             courseJson=new CourseJson(new File("D:\\admin\\ideaprojects\\classCroues-main\\course.json"));
         } catch (IOException e) {
-            e.printStackTrace();
+            logger.log(Level.SEVERE, "无法找到文件");
         }
-        Calendar cal = Calendar.getInstance();
-        time=system(cal.get(Calendar.DAY_OF_WEEK),LocalDate.now(),getWeekOfDate());
+        LocalDate localDate=LocalDate.now();
+        time=system(localDate.getDayOfWeek().getValue()+1,LocalDate.now(),getWeekOfDate());
     }
 
     public static CourseONE getCourseONE() {
@@ -108,6 +110,9 @@ public class CourseONE{
 
         int day=DAY_OF_WEEK;
         switch (day){
+            case 0:
+                day=1;
+                break;
             case 6:
                 return new StringBuffer("周末！");
             case 7:

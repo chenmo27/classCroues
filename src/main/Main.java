@@ -20,6 +20,7 @@ public class Main {
             System.err.println("未找到配置文件");
             System.exit(1);
         }
+        System.setProperty("file.encoding","UTF-8");
         Main.config.getInt("time.startTimeYear");
         System.setProperty("fastjson2.unsafe", "false");
         SwingUtilities.invokeLater(Window::new);

@@ -21,6 +21,7 @@ public class Window extends JFrame {
         layeredPane.add(background,JLayeredPane.DEFAULT_LAYER);
         layeredPane.add(panel,JLayeredPane.PALETTE_LAYER);
 
+        UIManager.put("Label.font",new Font("微软雅黑",Font.PLAIN,12));
         setVisible(true);
     }
 

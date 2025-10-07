@@ -2,6 +2,8 @@ package main;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
+import com.typesafe.config.Config;
+import com.typesafe.config.ConfigFactory;
 import kc.Class;
 import kc.*;
 
@@ -22,10 +24,12 @@ public class CourseONE{
     private Class three = null;
     private Class four = null;
     private Class five = null;
+    public static Config config= ConfigFactory.parseFile(new File("D:\\admin\\ideaprojects\\classCroues-main\\Application.conf"));
     private static final CourseONE courseONE = new CourseONE();
-    private final LocalDate startDate = LocalDate.of(Main.config.getInt("time.startTimeYear"), Main.config.getInt("time.startTimeMonth"), Main.config.getInt("time.startTimeDay"));
     private LocalDate endDate = LocalDate.now();
     private StringBuffer time;
+
+    private final LocalDate startDate = LocalDate.of(config.getInt("time.startTimeYear"), config.getInt("time.startTimeMonth"), config.getInt("time.startTimeDay"));
 
     /**
      * 防止产生空指针异常

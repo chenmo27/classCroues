@@ -94,27 +94,27 @@ public class Panel extends JPanel {
         timer.start();
     }
     private JTextField textFieldWeek1(){
-        textField1.setLocation(textArea.getWidth()+130, Main.config.getInt("GUI.lineHeight"));
+        textField1.setLocation(textArea.getWidth()+130, CourseONE.config.getInt("GUI.lineHeight"));
         textField1.setSize(80,40);
         textField1.setBackground(new Color(255, 255, 255,100));
         return textField1;
     }
 
     private JTextField textFieldWeek2(){
-        textField2.setLocation(textArea.getWidth()+225,Main.config.getInt("GUI.lineHeight"));
+        textField2.setLocation(textArea.getWidth()+225,CourseONE.config.getInt("GUI.lineHeight"));
         textField2.setSize(80,40);
         textField2.setBackground(new Color(255, 255, 255,100));
         return textField2;
     }
     private JTextField textFieldWeek(){
-        textField.setLocation(textArea.getWidth()+35,Main.config.getInt("GUI.lineHeight"));
+        textField.setLocation(textArea.getWidth()+35,CourseONE.config.getInt("GUI.lineHeight"));
         textField.setSize(80,40);
         textField.setBackground(new Color(255, 255, 255,100));
         return textField;
     }
 
     private ScrollPane scrollPane() {
-        scrollPane.setLocation(10,Main.config.getInt("GUI.lineHeight"));
+        scrollPane.setLocation(10,CourseONE.config.getInt("GUI.lineHeight"));
         scrollPane.setSize((getWidth()/2)-40, getHeight()-150);
         scrollPane.setBackground(new Color(255, 255, 255,100));
         scrollPane.getViewport().setOpaque(false);
@@ -133,7 +133,7 @@ public class Panel extends JPanel {
 
     private JButton buttonWithPrint() {
         buttonWithPrint.setText("Print");
-        buttonWithPrint.setLocation(textArea.getWidth()+320,Main.config.getInt("GUI.lineHeight"));
+        buttonWithPrint.setLocation(textArea.getWidth()+320,CourseONE.config.getInt("GUI.lineHeight"));
         buttonWithPrint.setSize(80, 40);
         buttonWithPrint.setBackground(new Color(255, 255, 255,100));
         return buttonWithPrint;

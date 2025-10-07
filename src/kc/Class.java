@@ -1,5 +1,7 @@
 package kc;
 
+import javax.swing.*;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -10,6 +12,7 @@ public abstract class Class {
     public ArrayList<String> time;
 
     public Class(String name, String teacher, String place, ArrayList<String> time) {
+        UIManager.put("Label.font",new Font("楷体",Font.PLAIN,12));
         this.name = name;
         this.teacher = teacher;
         this.place = place;

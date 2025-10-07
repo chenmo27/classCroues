@@ -7,6 +7,8 @@ import com.typesafe.config.ConfigFactory;
 import kc.Class;
 import kc.*;
 
+import javax.swing.*;
+import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -40,6 +42,7 @@ public class CourseONE{
     ArrayList<ArrayList<String>> course;
     Logger logger = Logger.getLogger(CourseONE.class.getName());
     private CourseONE() {
+        UIManager.put("Label.font",new Font("楷体",Font.PLAIN,12));
         try {
             courseJson=new CourseJson(new File("D:\\admin\\ideaprojects\\classCroues-main\\course.json"));
         } catch (IOException e) {

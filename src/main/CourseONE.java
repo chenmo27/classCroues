@@ -116,6 +116,7 @@ public class CourseONE{
             case 6:
                 return new StringBuffer("周末！");
             case 7:
+            case 8:
                 day=1;
                 break;
             default:
@@ -284,6 +285,10 @@ public class CourseONE{
                 System.err.println("时间选择错误");
                   break;
         }
+    }
+
+    public void setCourseJson(CourseJson courseJson) {
+        this.courseJson = courseJson;
     }
 
     public void setTime(StringBuffer time) {

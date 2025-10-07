@@ -2,6 +2,8 @@ package main;
 
 import kc.Class;
 
+import javax.swing.*;
+import java.awt.*;
 import java.sql.SQLOutput;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -20,6 +22,7 @@ public class CourseTWO {
     }
 
     public CourseTWO() {
+        UIManager.put("Label.font",new Font("楷体",Font.PLAIN,12));
         LocalDate now = LocalDate.now();
         arr = courseONE.getDayOfCourse(now.getDayOfWeek().getValue(),LocalDate.now(), courseONE.getWeekOfDate());
     }

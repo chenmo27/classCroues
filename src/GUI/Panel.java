@@ -29,6 +29,7 @@ public class Panel extends JPanel {
     private final Timer timer;
 
     public Panel() {
+        UIManager.put("Label.font",new Font("楷体",Font.PLAIN,12));
         setLayout(null);
         setSize(800, 500);
         setBackground(null);

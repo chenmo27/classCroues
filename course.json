@@ -7,7 +7,7 @@
   "day2": [
     {"name":"javaScript","teacher":"黎帮红","time":[[3,8]],"place":"笃行楼8325","whichClass": [1,2]},
     {"name":"HTML5前端开发技术","teacher":"黎帮红","time":[[3,4],[7,12]],"place":"笃行楼8425","whichClass":[3]},
-    {"name":"大学生心理健康","teacher":"张小菊","time":[[4,4],[7,20]],"place":"撷智楼6511","whichClass": [4]}
+    {"name":"大学生心理健康","teacher":"张小菊","time":[[4,4],[7,20]],"place":"格物楼7101","whichClass": [4]}
   ],
   "day3": [
     {"name":"javaScript","teacher":"黎帮红","time":[[11,17]],"place":"笃行楼8425","whichClass": [1,2]}

@@ -3,7 +3,6 @@ package main;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 
-
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -12,7 +11,7 @@ import java.util.List;
 public class CourseJson {
 
     private String json;
-    private StringBuilder builder = new StringBuilder();
+    private final StringBuilder builder = new StringBuilder();
     public CourseJson(File file) throws IOException {
         // 正确读取文件内容
         try (BufferedReader reader = new BufferedReader(

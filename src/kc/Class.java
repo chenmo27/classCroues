@@ -3,7 +3,6 @@ package kc;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public abstract class Class {
     public String name;

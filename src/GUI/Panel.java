@@ -1,18 +1,14 @@
 package GUI;
 
-import javax.swing.*;
-
 import main.CourseONE;
 import main.CourseTWO;
-import main.Main;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.datatransfer.StringSelection;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.util.Calendar;
 import java.util.Date;
-import java.util.Locale;
 
 public class Panel extends JPanel {
     private final CourseTWO CourseTWO = new CourseTWO();

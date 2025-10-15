@@ -4,18 +4,14 @@ import kc.Class;
 
 import javax.swing.*;
 import java.awt.*;
-import java.sql.SQLOutput;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.Map;
 
 public class CourseTWO {
-    private ArrayList<Class> arr;
-    private CourseONE courseONE = CourseONE.getCourseONE();
-    private static LocalDateTime localDate = LocalDateTime.now();
+    private final ArrayList<Class> arr;
+    private final CourseONE courseONE = CourseONE.getCourseONE();
+    private static final LocalDateTime localDate = LocalDateTime.now();
 
 
     public static void main(String[] args) {

@@ -5,7 +5,7 @@ import com.alibaba.fastjson2.JSONArray;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
 import kc.Class;
-import kc.*;
+import kc.Course;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,9 +13,11 @@ import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-
 import java.time.temporal.ChronoUnit;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -28,7 +30,7 @@ public class CourseONE{
     private Class five = null;
     public static Config config= ConfigFactory.parseFile(new File("D:\\admin\\ideaprojects\\classCroues-main\\Application.conf"));
     private static final CourseONE courseONE = new CourseONE();
-    private LocalDate endDate = LocalDate.now();
+    private final LocalDate endDate = LocalDate.now();
     private StringBuffer time;
 
     private final LocalDate startDate = LocalDate.of(config.getInt("time.startTimeYear"), config.getInt("time.startTimeMonth"), config.getInt("time.startTimeDay"));

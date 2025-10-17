@@ -26,7 +26,15 @@ public class CourseONE{
     private Class three = null;
     private Class four = null;
     private Class five = null;
-    public static Config config= ConfigFactory.parseFile(new File("D:\\admin\\ideaprojects\\classCroues-main\\Application.conf"));
+    public static Config config;
+    static{
+        config=ConfigFactory.load();
+        config= ConfigFactory.parseFile(new File("src/config/Application.conf"));
+        if(config.isEmpty()){
+            System.err.println("config为空");
+            System.exit(0);
+        }
+    }
     private static final CourseONE courseONE = new CourseONE();
     private LocalDate endDate = LocalDate.now();
     private StringBuffer time;
@@ -39,12 +47,12 @@ public class CourseONE{
     private boolean DO = true;
 
     private CourseJson courseJson;
-    ArrayList<ArrayList<String>> course;
-    Logger logger = Logger.getLogger(CourseONE.class.getName());
+    private ArrayList<ArrayList<String>> course;
+    private Logger logger = Logger.getLogger(CourseONE.class.getName());
     private CourseONE() {
         UIManager.put("Label.font",new Font("楷体",Font.PLAIN,12));
         try {
-            courseJson=new CourseJson(new File("D:\\admin\\ideaprojects\\classCroues-main\\course.json"));
+            courseJson=new CourseJson(new File("src/config/course.json"));
         } catch (IOException e) {
             logger.log(Level.SEVERE, "无法找到文件");
         }

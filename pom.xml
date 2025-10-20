@@ -39,6 +39,7 @@
                     <include>**/*.jpg</include>
                     <include>**/*.gif</include>
                     <include>**/*.json</include>
+                    <include>**/*.conf</include>
                 </includes>
             </resource>
         </resources>

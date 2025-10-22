@@ -9,9 +9,7 @@ import kc.Course;
 
 import javax.swing.*;
 import java.awt.*;
-import java.io.File;
-import java.io.FileDescriptor;
-import java.io.IOException;
+import java.io.*;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
@@ -20,10 +18,7 @@ import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -63,15 +58,8 @@ public class CourseONE {
     private CourseONE() {
         UIManager.put("Label.font", new Font("楷体", Font.PLAIN, 12));
         try {
-            File file = new File("config/course.json");
-            if (!file.exists()){
-                URL resourceUrl=getClass().getResource("/config/course.json");
-                if (resourceUrl != null){
-                    file = new File(resourceUrl.toURI());
-                }
-            }
-                courseJson = new CourseJson(file);
-        } catch (IOException | URISyntaxException e) {
+                courseJson = new CourseJson(new InputStreamReader(Objects.requireNonNull(CourseONE.class.getResourceAsStream("/config/course.json"))));
+        } catch (IOException e) {
             logger.log(Level.SEVERE, "无法找到文件",e);
         }
 
@@ -318,15 +306,8 @@ public class CourseONE {
         }
     }
 
-    public void setCourseJsonFile(String courseJsonFile) throws IOException, URISyntaxException {
-        File file = new File("config/course.json");
-        if (!file.exists()){
-            URL resourceUrl=getClass().getResource("/config/course.json");
-            if (resourceUrl != null){
-                file = new File(resourceUrl.toURI());
-            }
-        }
-        courseJson = new CourseJson(file);
+    public void setCourseJsonFile(InputStreamReader inputStreamReader) throws IOException {
+        courseJson = new CourseJson(inputStreamReader);
     }
 
     public void setTime(StringBuffer time) {

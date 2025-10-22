@@ -12,10 +12,9 @@ public class CourseJson {
 
     private String json;
     private final StringBuilder builder = new StringBuilder();
-    public CourseJson(File file) throws IOException {
-        // 正确读取文件内容
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+
+    public CourseJson(InputStreamReader inputStreamReader)throws IOException {
+        try (BufferedReader reader = new BufferedReader(inputStreamReader)) {
             String line;
             while ((line = reader.readLine()) != null) {
                 builder.append(line);

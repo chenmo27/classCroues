@@ -10,11 +10,6 @@ import kc.Course;
 import javax.swing.*;
 import java.awt.*;
 import java.io.*;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.net.URL;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -132,15 +127,11 @@ public class CourseONE {
 
         int day = DAY_OF_WEEK;
         switch (day) {
-            case 0:
+            case 0, 7, 8:
                 day = 1;
                 break;
             case 6:
                 return new StringBuffer("周末！");
-            case 7:
-            case 8:
-                day = 1;
-                break;
             default:
                 break;
         }
@@ -253,7 +244,7 @@ public class CourseONE {
             sb.append(two.printMessage());
             sb.append("第三节: 10:30-11:10\n第四节: 11:20-12:00\n");
         }
-
+        System.out.println();
         if (booleanMap.get("afternoon")) {
             sb.append("下午⬇️\n");
         }

@@ -3,6 +3,8 @@ package main;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 
+import javax.swing.*;
+import java.awt.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -14,6 +16,7 @@ public class CourseJson {
     private final StringBuilder builder = new StringBuilder();
 
     public CourseJson(InputStreamReader inputStreamReader)throws IOException {
+        UIManager.put("Label.font",new Font("楷体",Font.PLAIN,12));
         try (BufferedReader reader = new BufferedReader(inputStreamReader)) {
             String line;
             while ((line = reader.readLine()) != null) {

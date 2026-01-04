@@ -1,23 +1,23 @@
 {
   "day1": [
-    {"name":"javaWeb程序设计","teacher":"黎帮红","time":[[11,18]],"place":"笃行楼8425","whichClass": [1,2]},
-    {"name":"HTML5前端开发技术","teacher":"黎帮红","time":[[3,4],[7,12]],"place":"笃行楼8425","whichClass": [3]},
-    {"name":"应用文写作","teacher":"王冬梅","time":[[4,5],[7,12]],"place":"撷智楼6511","whichClass": [4]}
+    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]},
+    {"name": "就业指导","teacher": "朱雯博","time": [[19,19]],"place": "撷智楼6111","whichClass": [5]}
   ],
   "day2": [
-    {"name":"javaScript","teacher":"黎帮红","time":[[3,8]],"place":"笃行楼8325","whichClass": [1,2]},
-    {"name":"HTML5前端开发技术","teacher":"黎帮红","time":[[3,4],[7,12]],"place":"笃行楼8425","whichClass":[3]},
+    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]},
     {"name":"大学生心理健康","teacher":"张小菊","time":[[4,4],[7,20]],"place":"格物楼7101","whichClass": [4]}
   ],
   "day3": [
-    {"name":"javaScript","teacher":"黎帮红","time":[[11,17]],"place":"笃行楼8425","whichClass": [1,2]}
+    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]}
   ],
   "day4": [
-    {"name":"javaScript","teacher":"黎帮红","time":[[11,17]],"place":"笃行楼8425","whichClass": [1,2]},
-    {"name":"HTML5前端开发技术","teacher":"黎帮红","time":[[3,4],[6,7],[10,11]],"place":"笃行楼8425","whichClass": [3]},
-    {"name":"形式与政策","teacher":"玉春钰","time":[[8,9]],"place":"撷智楼6511","whichClass": [4]}
+    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]}
   ],
   "day5": [
-    {"name":"javaWeb程序设计","teacher":"黎帮红","time":[[3,4],[6,19]],"place":"笃行楼8425","whichClass": [1,2]}
+    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]}
+  ],
+  "day6": [
+    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]}
   ]
 }
+

@@ -53,13 +53,14 @@ public class CourseONE {
     private CourseONE() {
         UIManager.put("Label.font", new Font("楷体", Font.PLAIN, 12));
         try {
-                courseJson = new CourseJson(new InputStreamReader(Objects.requireNonNull(CourseONE.class.getResourceAsStream("/config/course.json"))));
+            courseJson = new CourseJson(new InputStreamReader(Objects.requireNonNull(CourseONE.class.getResourceAsStream("/config/course.json"))));
         } catch (IOException e) {
-            logger.log(Level.SEVERE, "无法找到文件",e);
+            logger.log(Level.SEVERE, "无法找到文件", e);
         }
 
         LocalDate localDate = LocalDate.now();
-        time = system(localDate.getDayOfWeek().getValue() + 1, LocalDate.now(), getWeekOfDate());
+        System.out.println("当前是第" + getWeekOfDate() + "周");
+        time = system(localDate.getDayOfWeek().getValue(), LocalDate.now(), getWeekOfDate());
     }
 
     public static CourseONE getCourseONE() {
@@ -93,27 +94,19 @@ public class CourseONE {
         clearCourse();
         system(DAY_OF_WEEK, now, week);
         ArrayList<Class> arr = new ArrayList<>();
-        if (one != null) {
-            if (one.hasCourse(week)) {
-                arr.add(one);
-            }
-        }
-        if (two != null) {
-            if (two.hasCourse(week)) {
-                arr.add(two);
-            }
-        }
-        if (three != null) {
-            if (three.hasCourse(week)) {
-                arr.add(three);
-            }
-        }
-        if (four != null) {
-            if (four.hasCourse(week)) {
-                arr.add(four);
-            }
-        }
+        isCourseNull(one,week,arr);
+        isCourseNull(two,week,arr);
+        isCourseNull(three,week,arr);
+        isCourseNull(four,week,arr);
+        isCourseNull(five,week,arr);
         return arr;
+    }
+    private void isCourseNull(Class number, int week, ArrayList<Class> arr){
+        if (number != null){
+            if (number.hasCourse(week)){
+                arr.add(number);
+            }
+        }
     }
 
     /**
@@ -126,7 +119,10 @@ public class CourseONE {
 
 
         int day = DAY_OF_WEEK;
-        switch (day) {
+        if(day==7){
+            day=1;
+        }
+        /*switch (day) {
             case 0, 7, 8:
                 day = 1;
                 break;
@@ -134,12 +130,16 @@ public class CourseONE {
                 return new StringBuffer("周末！");
             default:
                 break;
-        }
+        }*/
         course = courseJson.getDayCourse(day);
         for (int i = 0; i < course.size(); i++) {
             ArrayList<String> temporaryVariable = course.get(i);
             //把json二维的课程时间拆分成一维的list
-            JSONArray jsonObject = JSON.parseArray(temporaryVariable.get(3));
+            JSONArray jsonObject = JSON.parseArray(
+                    temporaryVariable.get(
+                            CourseJsonField.COURSE_WEEK_TIME.getIndex()
+                    )
+            );
             ArrayList<String> time = new ArrayList<>();
             for (int i1 = 0; i1 < jsonObject.size(); i1++) {
                 JSONArray innerArray = jsonObject.getJSONArray(i1);
@@ -148,10 +148,15 @@ public class CourseONE {
                 }
             }
 
-            JSONArray objects = JSONArray.parseArray(temporaryVariable.get(4));
+            JSONArray objects = JSONArray.parseArray(
+                    temporaryVariable.get(
+                            CourseJsonField.COURSE_WHICHCLASS.getIndex()
+                    ));
 
             objects.forEach(
-                    object -> timePicker(object.toString(), new Course(temporaryVariable.get(0), temporaryVariable.get(1), temporaryVariable.get(2), time))
+                    object -> timePicker(
+                            object.toString(),
+                            new Course(temporaryVariable.get(0), temporaryVariable.get(1), temporaryVariable.get(2), time))
             );
 
         }
@@ -232,42 +237,41 @@ public class CourseONE {
         }
         if (two != null && one != null && one.name.equals(two.name) && booleanMap.get("one") || booleanMap.get("two")) {
             sb.append(one.printMessage());
-            sb.append("第一节: 8:40-9:20\n第二节: 9:30-10:10\n第三节: 10:30-11:10\n第四节: 11:20-12:00\n");
+            sb.append("第一节: 8:40-9:25\n第二节: 9:35-10:20\n第三节: 10:30-11:15\n第四节: 11:25-12:10\n");
             booleanMap.put("one", false);
             booleanMap.put("two", false);
         }
         if (booleanMap.get("one")) {
             sb.append(one.printMessage());
-            sb.append("第一节: 8:40-9:20\n第二节: 9:30-10:10\n");
+            sb.append("第一节: 8:40-9:25\n第二节: 9:35-10:20");
         }
         if (booleanMap.get("two")) {
             sb.append(two.printMessage());
-            sb.append("第三节: 10:30-11:10\n第四节: 11:20-12:00\n");
+            sb.append("第三节: 10:30-11:15\n第四节: 11:25-12:10\n");
         }
         System.out.println();
         if (booleanMap.get("afternoon")) {
             sb.append("下午⬇️\n");
         }
         if (three != null && four != null && four.name.equals(three.name)) {
-            if (three == four) {
-                sb.append(three.printMessage());
-                sb.append("第五节: 14:30-15:10\n第六节: 15:20-16:00\n第七节: 16:10-16:50\n第八节: 17:00-17:40\n");
-                return sb;
-            }
+            sb.append(three.printMessage());
+            sb.append("第五节: 14:00-14:45\n第六节: 14:55-15:40\n第七节: 15:50-16:35\n第八节: 16:45-17:30\n");
+            booleanMap.put("three", false);
+            booleanMap.put("four", false);
         }
         if (booleanMap.get("three")) {
             sb.append(three.printMessage());
-            sb.append("第五节: 14:30-15:10\n第六节: 15:20-16:00\n");
+            sb.append("第五节: 14:00-14:45\n第六节: 14:55-15:40\n");
         }
         if (booleanMap.get("four")) {
             sb.append(four.printMessage());
-            sb.append("第七节: 16:10-16:50\n第八节: 17:00-17:40\n");
+            sb.append("第七节: 15:50-16:35\n第八节: 16:45-17:30\n");
         }
         if (booleanMap.get("five")) {
             sb.append(five.printMessage());
             sb.append("第九节: 19:00-19:40\n第十节: 19:50-20:30\n");
         }
-
+        sb.append("各位同学请注意！\n1，请各位同学提前20分钟到达教室。\n2，请各位同学带好书，笔记本，笔。\n3，到达教室后尽快签到。\n4，开启电脑后请不要安装无关软件");
         if (!booleanMap.get("head")) {
             return sb.append("没课!");
         }

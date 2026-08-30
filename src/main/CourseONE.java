@@ -6,6 +6,7 @@ import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
 import kc.Class;
 import kc.Course;
+import org.apache.logging.log4j.LogManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,18 +20,20 @@ import java.util.logging.Logger;
 
 
 public class CourseONE {
+    private static final org.apache.logging.log4j.Logger log = LogManager.getLogger(CourseONE.class);
     private Class one = null;
     private Class two = null;
     private Class three = null;
     private Class four = null;
     private Class five = null;
+    private Class six = null;
     public static Config config;
 
     static {
         config = ConfigFactory.load();
         config = ConfigFactory.parseResources("config/Application.conf");
         if (config.isEmpty()) {
-            System.err.println("config为空");
+            log.error("config is null");
             System.exit(0);
         }
     }
@@ -53,7 +56,7 @@ public class CourseONE {
     private CourseONE() {
         UIManager.put("Label.font", new Font("楷体", Font.PLAIN, 12));
         try {
-            courseJson = new CourseJson(new InputStreamReader(Objects.requireNonNull(CourseONE.class.getResourceAsStream("/config/course.json"))));
+            courseJson = new CourseJson(new InputStreamReader(Objects.requireNonNull(CourseONE.class.getResourceAsStream(config.getString("address.course")))));
         } catch (IOException e) {
             logger.log(Level.SEVERE, "无法找到文件", e);
         }
@@ -81,6 +84,7 @@ public class CourseONE {
         three = null;
         four = null;
         five = null;
+        six = null;
     }
 
     /**
@@ -99,6 +103,7 @@ public class CourseONE {
         isCourseNull(three,week,arr);
         isCourseNull(four,week,arr);
         isCourseNull(five,week,arr);
+        isCourseNull(six,week,arr);
         return arr;
     }
     private void isCourseNull(Class number, int week, ArrayList<Class> arr){
@@ -121,6 +126,8 @@ public class CourseONE {
         int day = DAY_OF_WEEK;
         if(day==7){
             day=1;
+        }else {
+            day++;
         }
         /*switch (day) {
             case 0, 7, 8:
@@ -131,7 +138,7 @@ public class CourseONE {
             default:
                 break;
         }*/
-        course = courseJson.getDayCourse(day);
+        course = courseJson.getDayCourse(2);
         for (int i = 0; i < course.size(); i++) {
             ArrayList<String> temporaryVariable = course.get(i);
             //把json二维的课程时间拆分成一维的list
@@ -148,16 +155,19 @@ public class CourseONE {
                 }
             }
 
+            Course tempCourse=new Course(temporaryVariable.get(0), temporaryVariable.get(1), temporaryVariable.get(2), time);
+
             JSONArray objects = JSONArray.parseArray(
                     temporaryVariable.get(
                             CourseJsonField.COURSE_WHICHCLASS.getIndex()
                     ));
 
-            objects.forEach(
-                    object -> timePicker(
-                            object.toString(),
-                            new Course(temporaryVariable.get(0), temporaryVariable.get(1), temporaryVariable.get(2), time))
-            );
+
+            for (Object object : objects) {
+                if (tempCourse.hasCourse(week)){
+                    timePicker(object.toString(),tempCourse);
+                }
+            }
 
         }
 
@@ -186,8 +196,10 @@ public class CourseONE {
         booleanMap.put("three", false);
         booleanMap.put("four", false);
         booleanMap.put("five", false);
+        booleanMap.put("six",false);
         booleanMap.put("morning", false);
         booleanMap.put("afternoon", false);
+        booleanMap.put("night", false);
         booleanMap.put("head", false);
 
 
@@ -205,8 +217,6 @@ public class CourseONE {
                 booleanMap.put("head", true);
             }
         }
-
-
         if (three != null) {
             if (three.hasCourse(week)) {
                 booleanMap.put("three", true);
@@ -224,6 +234,15 @@ public class CourseONE {
         if (five != null) {
             if (five.hasCourse(week)) {
                 booleanMap.put("five", true);
+                booleanMap.put("night", true);
+                booleanMap.put("head", true);
+            }
+        }
+
+        if (six != null) {
+            if (six.hasCourse(week)) {
+                booleanMap.put("six", true);
+                booleanMap.put("night", true);
                 booleanMap.put("head", true);
             }
         }
@@ -237,17 +256,17 @@ public class CourseONE {
         }
         if (two != null && one != null && one.name.equals(two.name) && booleanMap.get("one") || booleanMap.get("two")) {
             sb.append(one.printMessage());
-            sb.append("第一节: 8:40-9:25\n第二节: 9:35-10:20\n第三节: 10:30-11:15\n第四节: 11:25-12:10\n");
+            sb.append("第一节: 8:00-8:45\n第二节: 8:55-9:40\n第三节: 10:05-10:50\n第四节: 11:00-11:45\n");
             booleanMap.put("one", false);
             booleanMap.put("two", false);
         }
         if (booleanMap.get("one")) {
             sb.append(one.printMessage());
-            sb.append("第一节: 8:40-9:25\n第二节: 9:35-10:20");
+            sb.append("第一节: 8:00-8:45\n第二节: 8:55-9:40\n");
         }
         if (booleanMap.get("two")) {
             sb.append(two.printMessage());
-            sb.append("第三节: 10:30-11:15\n第四节: 11:25-12:10\n");
+            sb.append("第三节: 10:05-10:50\n第四节: 11:00-11:45\n");
         }
         System.out.println();
         if (booleanMap.get("afternoon")) {
@@ -255,7 +274,7 @@ public class CourseONE {
         }
         if (three != null && four != null && four.name.equals(three.name)) {
             sb.append(three.printMessage());
-            sb.append("第五节: 14:00-14:45\n第六节: 14:55-15:40\n第七节: 15:50-16:35\n第八节: 16:45-17:30\n");
+            sb.append("第五节: 14:00-14:45\n第六节: 14:55-15:40\n第七节: 16:05-16:50\n第八节: 17:00-17:45\n");
             booleanMap.put("three", false);
             booleanMap.put("four", false);
         }
@@ -265,13 +284,19 @@ public class CourseONE {
         }
         if (booleanMap.get("four")) {
             sb.append(four.printMessage());
-            sb.append("第七节: 15:50-16:35\n第八节: 16:45-17:30\n");
+            sb.append("第七节: 16:05-16:50\n第八节: 17:00-17:45\n");
+        }
+        if (booleanMap.get("night")){
+            sb.append("晚上⬇️\n");
         }
         if (booleanMap.get("five")) {
             sb.append(five.printMessage());
-            sb.append("第九节: 19:00-19:40\n第十节: 19:50-20:30\n");
+            sb.append("第九节: 19:00-19:45\n第十节: 19:55-20:40\n");
         }
-        sb.append("各位同学请注意！\n1，请各位同学提前20分钟到达教室。\n2，请各位同学带好书，笔记本，笔。\n3，到达教室后尽快签到。\n4，开启电脑后请不要安装无关软件");
+        if (booleanMap.get("six")) {
+            sb.append(six.printMessage());
+            sb.append("第十一节: 20:50-21:35\n第十二节: 21:45-22:30\n");
+        }
         if (!booleanMap.get("head")) {
             return sb.append("没课!");
         }
@@ -294,6 +319,9 @@ public class CourseONE {
                 break;
             case "5":
                 five = course;
+                break;
+            case "6":
+                six = course;
                 break;
             default:
                 System.err.println("时间选择错误");
@@ -331,5 +359,9 @@ public class CourseONE {
 
     public Class getFive() {
         return five;
+    }
+
+    public Class getSix() {
+        return six;
     }
 }

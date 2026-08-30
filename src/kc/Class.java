@@ -49,7 +49,7 @@ public abstract class Class {
             for (int i = 0; i < time.size(); i += 2) {
                 if (Integer.parseInt(time.get(i)) <= week && Integer.parseInt(time.get(i + 1)) >= week) {
                     flag = true;
-                    break;
+                    return flag;
                 }
             }
         

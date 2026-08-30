@@ -1,23 +1,23 @@
 {
   "day1": [
-    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]},
+    {"name":"人工智能训练师(高级)","teacher":"李志航","time":[[19,20]],"place":"笃行楼8319","whichClass": [1,2,3,4]},
     {"name": "就业指导","teacher": "朱雯博","time": [[19,19]],"place": "撷智楼6111","whichClass": [5]}
   ],
   "day2": [
-    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]},
-    {"name":"大学生心理健康","teacher":"张小菊","time":[[4,4],[7,20]],"place":"格物楼7101","whichClass": [4]}
+    {"name":"人工智能训练师(高级)","teacher":"李志航","time":[[19,20]],"place":"笃行楼8319","whichClass": [1,2,3,4]}
   ],
   "day3": [
-    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]}
+    {"name":"人工智能训练师(高级)","teacher":"李志航","time":[[19,20]],"place":"笃行楼8319","whichClass": [1,2,3,4]},
+    {"name": "就业指导","teacher": "朱雯博","time": [[19,19]],"place": "撷智楼6111","whichClass": [5]}
   ],
   "day4": [
-    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]}
+    {"name":"人工智能训练师(高级)","teacher":"李志航","time":[[19,20]],"place":"笃行楼8319","whichClass": [1,2,3,4]}
   ],
   "day5": [
-    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]}
+    {"name":"人工智能训练师(高级)","teacher":"李志航","time":[[19,20]],"place":"笃行楼8319","whichClass": [1,2,3,4]}
   ],
   "day6": [
-    {"name":"人工智能训练师(高级)","teacher":"王毅","time":[[19,20]],"place":"笃行楼8425","whichClass": [1,2,3,4]}
+    {"name":"人工智能训练师(高级)","teacher":"李志航","time":[[19,20]],"place":"笃行楼8319","whichClass": [1,2,3,4]}
   ]
 }
 

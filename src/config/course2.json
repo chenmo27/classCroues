@@ -1,0 +1,45 @@
+{
+  "day1": [
+    {"name":"品牌与营销管理实务","teacher":"张璐","time":[[1,5],[7,16]],"place":"行者楼506","whichClass":[1,1]},
+    {"name":"离散数学","teacher":"张小娟","time":[[7,7]],"place":"行者楼304","whichClass":[2,2]},
+    {"name":"职场关键能力","teacher":"蔡琳","time":[[1,4]],"place":"行者楼504","whichClass":[3,3]},
+    {"name":"Python程序设计基础","teacher":"刘相谊","time":[[7,14]],"place":"贤者楼126","whichClass":[3,3]},
+    {"name":"Java语言程序设计","teacher":"刘定璐","time":[[2,2],[4,4],[8,8],[10,10],[12,12],[14,14],[16,16]],"place":"行者楼201","whichClass":[4,4]},
+    {"name":"Java语言程序设计","teacher":"刘定璐","time":[[9,9]],"place":"贤者楼117","whichClass":[4,4]},
+    {"name":"前端开发技术","teacher":"李倩楠","time":[[7,14]],"place":"贤者楼111","whichClass":[5,5]},
+    {"name":"创意写作","teacher":"杨文浩","time":[[12,12]],"place":"仁者楼308","whichClass":[6,6]},
+    {"name":"安全教育（含入学教育）（1）","teacher":"温朝一","time":[[2,2],[7,7],[11,11],[14,14]],"place":"仁者楼505","whichClass":[6,6]}
+  ],
+  "day2": [
+    {"name":"离散数学","teacher":"张小娟","time":[[16,16]],"place":"行者楼403","whichClass":[1,1]},
+    {"name":"Python程序设计基础","teacher":"刘相谊","time":[[1,5],[7,8]],"place":"行者楼208","whichClass":[1,1]},
+    {"name":"马克思主义基本原理","teacher":"徐玲","time":[[15,15]],"place":"行者楼406","whichClass":[1,1]},
+    {"name":"离散数学","teacher":"张小娟","time":[[2,2],[4,4],[8,8],[10,10],[12,12],[14,14],[16,16]],"place":"行者楼401","whichClass":[2,2]},
+    {"name":"马克思主义基本原理","teacher":"徐玲","time":[[1,1],[3,3],[5,5],[7,7],[9,9],[11,11],[13,13],[15,15]],"place":"行者楼402","whichClass":[2,2]},
+    {"name":"IT行业职场英语","teacher":"周琪","time":[[1,5],[7,16]],"place":"仁者楼205","whichClass":[3,3]},
+    {"name":"数据结构","teacher":"罗月梅","time":[[1,5],[7,16]],"place":"行者楼208","whichClass":[4,4]},
+    {"name":"大学生职业发展与就业指导","teacher":"付孟文","time":[[2,5]],"place":"行者楼507","whichClass":[5,5]},
+    {"name":"劳动教育","teacher":"曾莉","time":[[10,13]],"place":"行者楼507","whichClass":[5,5]}
+  ],
+  "day3": [
+    {"name":"马克思主义基本原理","teacher":"徐玲","time":[[1,5],[7,16]],"place":"行者楼406","whichClass":[1,1]},
+    {"name":"Java语言程序设计","teacher":"刘定璐","time":[[1,5],[7,16]],"place":"贤者楼117","whichClass":[2,2]}
+  ],
+  "day4": [
+    {"name":"离散数学","teacher":"张小娟","time":[[1,4],[6,16]],"place":"行者楼401","whichClass":[2,2]},
+    {"name":"前端开发技术","teacher":"李倩楠","time":[[8,11]],"place":"行者楼207","whichClass":[3,3]},
+    {"name":"数据结构","teacher":"罗月梅","time":[[7,14]],"place":"贤者楼111","whichClass":[4,4]},
+    {"name":"创意写作","teacher":"杨文浩","time":[[1,4],[6,16]],"place":"行者楼202","whichClass":[5,5]},
+    {"name":"形势与政策（1）","teacher":"王思媛","time":[[13,16]],"place":"行者楼307","whichClass":[6,6]},
+    {"name":"数据结构","teacher":"罗月梅","time":[[12,12]],"place":"仁者楼205","whichClass":[6,6]}
+  ],
+  "day5": [
+    {"name":"Java语言程序设计","teacher":"刘定璐","time":[[12,12]],"place":"行者楼303","whichClass":[1,1]},
+    {"name":"品牌与营销管理实务","teacher":"张璐","time":[[14,14]],"place":"仁者楼401","whichClass":[1,1]},
+    {"name":"前端开发技术","teacher":"李倩楠","time":[[1,3],[6,6],[8,11],[13,16]],"place":"行者楼401","whichClass":[2,2]},
+    {"name":"Python程序设计基础","teacher":"刘相谊","time":[[7,7]],"place":"仁者楼408","whichClass":[2,2]}
+  ],
+  "day6": [
+    {"name":"IT行业职场英语","teacher":"周琪","time":[[15,15]],"place":"仁者楼304","whichClass":[1,1]}
+  ]
+}

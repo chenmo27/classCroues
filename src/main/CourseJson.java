@@ -2,6 +2,9 @@ package main;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,6 +15,7 @@ import java.util.List;
 
 public class CourseJson {
 
+    private static final Logger log = LogManager.getLogger(CourseJson.class);
     private String json;
     private final StringBuilder builder = new StringBuilder();
 
@@ -27,14 +31,16 @@ public class CourseJson {
     // 解析JSON内容
     public ArrayList<ArrayList<String>> getDayCourse(int day){
         ArrayList<ArrayList<String>> dayCourse=new ArrayList<>();
-        if (builder==null){
-            System.err.println("builder为空");
-            return null;
+
+        try{
+            if (builder==null){
+                throw new Exception();
+            }
+        }catch (Exception e){
+            log.log(Level.ERROR,"builder为空"+e);
+            System.exit(0);
         }
-        if (day<=0 || day>=6){
-            System.err.println("day参数错误");
-            return null;
-        }
+
 
         json = builder.toString();
         JSONObject jsonObject = JSON.parseObject(json);

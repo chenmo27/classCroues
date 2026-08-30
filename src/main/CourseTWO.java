@@ -45,78 +45,87 @@ public class CourseTWO {
                 j--;
             }
             if (aClass == courseONE.getOne() && arr.get(j)== courseONE.getTwo()){
-                if (ifTime(8, 40, 9, 20)) {
+                if (ifTime(8, 0, 8, 45)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(9, 30, 10, 10)) {
+                if (ifTime(8, 55, 9, 40)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(10, 30, 11, 10)) {
+                if (ifTime(10, 5, 10, 50)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(11, 20, 12, 0)) {
+                if (ifTime(11, 0, 11, 45)) {
                     sb.append(aClass.printMessage());
                 }
                 count++;
                 break;
             }
             if (aClass == courseONE.getOne()) {
-                if (ifTime(8, 40, 9, 20)) {
+                if (ifTime(8, 0, 8, 45)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(9, 30, 10, 10)) {
+                if (ifTime(8, 55, 9, 40)) {
                     sb.append(aClass.printMessage());
                 }
                 count++;
             }
             if (aClass == courseONE.getTwo()) {
-                if (ifTime(10, 30, 11, 10)) {
+                if (ifTime(10, 5, 10, 50)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(11, 20, 12, 0)) {
+                if (ifTime(11, 0, 11, 45)) {
                     sb.append(aClass.printMessage());
                 }
                 count++;
             }
             if (aClass ==courseONE.getThree() && arr.get(j) == courseONE.getFour()){
-                if (ifTime(14, 30, 15, 10)) {
+                if (ifTime(14, 0, 14, 45)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(15, 20, 16, 0)) {
+                if (ifTime(14, 55, 15, 40)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(16, 10, 16, 50)) {
+                if (ifTime(16, 5, 16, 50)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(17, 0, 17, 40)) {
+                if (ifTime(17, 0, 17, 45)) {
                     sb.append(aClass.printMessage());
                 }
                 count++;
                 break;
             }
             if (aClass == courseONE.getThree()) {
-                if (ifTime(14, 30, 15, 10)) {
+                if (ifTime(14, 0, 14, 45)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(15, 20, 16, 0)) {
+                if (ifTime(14, 55, 15, 40)) {
                     sb.append(aClass.printMessage());
                 }
                 count++;
             }
             if (aClass == courseONE.getFour()) {
-                if (ifTime(16, 10, 16, 50)) {
+                if (ifTime(16, 5, 16, 50)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(17, 0, 17, 40)) {
+                if (ifTime(17, 0, 17, 45)) {
                     sb.append(aClass.printMessage());
                 }
                 count++;
             }
             if (aClass == courseONE.getFive()) {
-                if (ifTime(19, 0, 19, 40)) {
+                if (ifTime(19, 0, 19, 45)) {
                     sb.append(aClass.printMessage());
                 }
-                if (ifTime(19, 50, 20, 30)) {
+                if (ifTime(19, 55, 20, 40)) {
+                    sb.append(aClass.printMessage());
+                }
+                count++;
+            }
+            if (aClass == courseONE.getSix()) {
+                if (ifTime(20, 50, 21, 35)) {
+                    sb.append(aClass.printMessage());
+                }
+                if (ifTime(21, 45, 22, 30)) {
                     sb.append(aClass.printMessage());
                 }
                 count++;
